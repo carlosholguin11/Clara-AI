@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f4f6fb;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --accent: #5b8def;
+  --accent-strong: #3a6bdb;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at 15% 20%, #e0e9ff 0, transparent 25%),
+    radial-gradient(circle at 80% 0%, #dff3ff 0, transparent 22%),
+    radial-gradient(circle at 50% 80%, #e8e7ff 0, transparent 28%),
+    linear-gradient(180deg, #f7f9fd 0%, #f2f4fb 100%);
+  color: var(--foreground);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+* {
+  letter-spacing: -0.01em;
+}
+
+.equalizer-bar {
+  animation: equalizer 1.4s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.equalizer-bar[data-index="1"] {
+  animation-delay: 0.12s;
+}
+
+.equalizer-bar[data-index="2"] {
+  animation-delay: 0.24s;
+}
+
+.equalizer-bar[data-index="3"] {
+  animation-delay: 0.36s;
+}
+
+.equalizer-bar[data-index="4"] {
+  animation-delay: 0.48s;
+}
+
+@keyframes equalizer {
+  0%,
+  100% {
+    transform: scaleY(0.45);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scaleY(1.1);
+    opacity: 1;
+  }
+}
